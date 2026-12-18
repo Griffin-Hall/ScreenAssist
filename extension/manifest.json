@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "Screen Assist",
+  "version": "0.10.0",
+  "description": "Shares the active tab with the local Screen Assist daemon (advisory AI help).",
+  "permissions": ["tabs", "activeTab", "storage", "<all_urls>"],
+  "icons": {
+    "16": "icons/grey-16.png",
+    "32": "icons/grey-32.png",
+    "48": "icons/grey-48.png",
+    "96": "icons/grey-96.png"
+  },
+  "browser_action": {
+    "default_title": "Screen Assist: sharing OFF (click to start)",
+    "default_icon": {
+      "16": "icons/grey-16.png",
+      "32": "icons/grey-32.png"
+    }
+  },
+  "background": { "scripts": ["background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["vendor/readability.js", "inline.js", "excerpt.js", "content.js", "picker.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": { "id": "screen-assist@screenassist.local" }
+  }
+}

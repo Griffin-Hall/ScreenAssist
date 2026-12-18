@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Screen Assist
+GenericName=Desktop assistant
+Comment=Chat about a screenshot, window or display
+Exec=@PROJECT_DIR@/.venv/bin/python -m screen_assist.native -platform xcb
+Icon=@PROJECT_DIR@/linux/screen-assist.svg
+StartupWMClass=screen-assist-panel
+Categories=Utility;
+Terminal=false
