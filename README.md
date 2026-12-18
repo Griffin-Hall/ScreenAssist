@@ -14,6 +14,15 @@ Obsidian note.
   browser tab.
 - **💾 Obsidian notes**: one note per day with question, context and answer.
 
+## Demo
+
+[![ScreenAssist demo: asking whether a fake news story is real, then saving the answer to Obsidian](media/screen-assist-demo.gif)](media/screen-assist-demo.mp4)
+
+A made-up article claims coffee before bed improves sleep. ScreenAssist is asked
+"Is this story real?", Claude flags the red flags, and one click saves the
+question, context and answer to a daily Obsidian note.
+[Watch the full-quality MP4](media/screen-assist-demo.mp4).
+
 **Read-only by design.** ScreenAssist never clicks, types or submits anything.
 Agents run with their tools disabled, page text is treated as untrusted,
 recognisable secrets (API keys, tokens) are redacted before sending, and
