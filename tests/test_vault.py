@@ -115,3 +115,15 @@ def test_append_entries_writes_all_in_order(tmp_path):
 def test_append_entries_unreachable_raises(tmp_path):
     with pytest.raises(VaultError):
         append_entries(str(tmp_path / "gone" / "notes"), [QA], now=NOW)
+
+
+def test_qa_escapes_html_in_question_and_excerpt(tmp_path):
+    # Page text like `File "x.py", in <module>` must not open an HTML block in Obsidian.
+    d = tmp_path / "notes"
+    d.mkdir()
+    text = append_entries(str(d), [dict(QA, question="why <module>?",
+                                        excerpt='File "x.py", line 6, in <module>')],
+                          now=NOW).read_text()
+    assert "## 14:32 · why \\<module>?" in text
+    assert '> File "x.py", line 6, in \\<module>' in text
+    assert " <module>" not in text

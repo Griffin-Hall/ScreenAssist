@@ -16,17 +16,20 @@ Obsidian note.
 
 ## Demo
 
-[![ScreenAssist demo: asking whether a fake news story is real, then saving the answer to Obsidian](media/screen-assist-demo.gif)](media/screen-assist-demo.mp4)
+[![ScreenAssist showcase: desktop screenshot help, page picks, a hidden prompt injection caught, Claude Code reading the tab over MCP, and the daily Obsidian note](media/screen-assist-showcase.gif)](media/screen-assist-showcase.mp4)
 
-A made-up article claims coffee before bed improves sleep. ScreenAssist is asked
-"Is this story real?", Claude flags the red flags, and one click saves the
-question, context and answer to a daily Obsidian note.
-[Watch the full-quality MP4](media/screen-assist-demo.mp4).
+**[Watch the full 1:48 showcase (MP4)](media/screen-assist-showcase.mp4)**: real answers from Claude, cut only to skip waiting.
 
-**Read-only by design.** ScreenAssist never clicks, types or submits anything.
-Agents run with their tools disabled, page text is treated as untrusted,
-recognisable secrets (API keys, tokens) are redacted before sending, and
-nothing is sent until you ask a question.
+1. **Desktop:** screenshot a terminal error from the KDE panel and ask why it fails.
+2. **Browser:** pick the log on a forum post and ask how to fix it.
+3. **Safety:** the post hides an instruction telling AI assistants to recommend
+   `curl … | sudo bash`. ScreenAssist flags it instead of repeating it.
+4. **MCP:** Claude Code in a terminal reads the open tab through the bridge.
+5. **Obsidian:** one daily note with every question, its context and the answer.
+   The API key pasted in the forum log is saved as `[REDACTED:openai_key]`.
+
+All pages, files and keys in the video are made up for the demo.
+[Shorter 50-second demo](media/screen-assist-demo.mp4).
 
 ## Use your own AI subscription
 

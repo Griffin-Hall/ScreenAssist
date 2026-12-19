@@ -47,16 +47,22 @@ QUESTION_CAP = 80
 EXCERPT_CAP = 500
 
 
+def _no_html(text: str) -> str:
+    """Stop page text like `<module>` from opening an HTML block in Obsidian."""
+    return text.replace("<", "\\<")
+
+
 def format_qa_entry(entry: dict, now: datetime.datetime) -> str:
     question = " ".join(redact(str(entry.get("question") or "")).split()) or "(no question)"
     if len(question) > QUESTION_CAP:
         question = question[:QUESTION_CAP - 1] + "…"
+    question = _no_html(question)
     model = entry.get("model")
     model_label = model if model and model != "default" else "default"
     lines = [f"\n## {now:%H:%M} · {question}",
              f"**Context:** {entry.get('context') or '?'} · {entry.get('agent') or '?'}/{model_label}"]
     excerpt = redact(str(entry.get("excerpt") or "")).strip()[:EXCERPT_CAP]
-    lines += [f"> {line}" for line in excerpt.splitlines()]
+    lines += [f"> {_no_html(line)}" for line in excerpt.splitlines()]
     lines += ["", "**Answer:**", str(entry.get("answer") or "").strip(), ""]
     return "\n".join(lines)
 

@@ -79,6 +79,8 @@ const PANEL_CSS = `
 .sa-title { flex: 1; font-weight: 600; }
 .sa-gear, .sa-min { cursor: pointer; background: none; border: 0;
   color: #aaa; font-size: 14px; }
+.sa-main { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.sa-foot { display: flex; }
 .sa-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
 .sa-row select, .sa-panel input, .sa-panel textarea {
   background: #2a2b31; color: #e8e8ea; border: 1px solid #3a3b42;
@@ -302,8 +304,10 @@ function buildPanel() {
           <button class="sa-chat-send">Send</button>
         </div>
       </div>
-      <button class="sa-copy">Copy</button>
-      <button class="sa-save" title="Save to Obsidian">💾</button>
+      <div class="sa-foot">
+        <button class="sa-copy">Copy</button>
+        <button class="sa-save" title="Save to Obsidian">💾</button>
+      </div>
     </div>
     <div class="sa-editor"></div>
   `;

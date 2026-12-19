@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Screen Assist",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Shares the active tab with the local Screen Assist daemon (advisory AI help).",
   "permissions": ["tabs", "activeTab", "storage", "<all_urls>"],
   "icons": {
